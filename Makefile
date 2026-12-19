@@ -1,5 +1,5 @@
 CXX	=	g++
-CXXFLAGS = -Wall -std=c++20		$(shell pkg-config --cflags sdl3)
+CXXFLAGS = -Wall -Wextra	-O2	-std=c++20		$(shell pkg-config --cflags sdl3)
 LDFLAGS = $(shell pkg-config --libs sdl3)
 
 SRC = src/main.cpp	src/platform/factory.cpp	\
