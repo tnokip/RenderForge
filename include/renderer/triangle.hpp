@@ -24,13 +24,16 @@ class triangle
 
     void draw(FrameBuffer &fb,color mono) const
     {
-        Line ab{fb, a.first, a.second, b.first, b.second};
-        Line bc{fb, b.first, b.second, c.first, c.second};
-        Line ca{fb, c.first, c.second, a.first, a.second};
 
-        ab.draw(mono.r, mono.g,mono.b,mono.a);
-        bc.draw(mono.r, mono.g,mono.b,mono.a);
-        ca.draw(mono.r, mono.g,mono.b,mono.a);
+        const auto line = [&](const std::pair<float,float> &p, const std::pair<float,float> &q)
+        {
+            drawline(fb, std::lround(p.first), std::lround(p.second),
+                         std::lround(q.first), std::lround(q.second), mono);
+        };
+
+        line(a, b);
+        line(b, c);
+        line(c, a);
 
     }
 
