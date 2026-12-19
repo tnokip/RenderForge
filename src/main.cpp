@@ -54,11 +54,21 @@ int main()
 
         //rf::triangle tri{ {105,505}, {505,105}, {505,505} };
         //rf::Shape hexagon{ { {600,300}, {500,473}, {300,473}, {200,300}, {300,127}, {500,127} } };
-        rf::triangle moving{ {cx + r*std::cos(t), cy + r*std::sin(t + 1)},
-                                {cx + r*std::cos(t + angle), cy + r*std::sin(t + 1 + angle)},
-                                {cx + r*std::cos(t + 2*angle), cy + r*std::sin(t + 1 + 2*angle)}};
-        moving.draw(*fb, {255 ,25, 25, 255} );
-        moving.fill(*fb,  {25 , 25 , 255 , 255} );
+        rf::triangle moving{ 
+            {cx + r*std::cos(t),            cy + r*std::sin(t + 1)},
+            {cx + r*std::cos(t + angle),    cy + r*std::sin(t + 1 + angle)},
+            {cx + r*std::cos(t + 2*angle),  cy + r*std::sin(t + 1 + 2*angle)}
+        };
+
+        rf::triangle moving2{ 
+            {cx + r*std::cos(-t) - 50,          cy + r*std::sin(-t)-50},
+            {cx + r*std::cos(-t + angle)-50,    cy + r*std::sin(-t + angle)-50},
+            {cx + r*std::cos(-t + 2*angle)-50,  cy + r*std::sin(-t + 2*angle)-50}
+        };
+
+        moving.draw(*fb, {255 ,0 , 0, 255} );
+        moving.fill(*fb,  {0 , 0 , 255 , 255} );
+        moving2.fill(*fb,  {0 , 255 , 0 , 127} );
 
 
 

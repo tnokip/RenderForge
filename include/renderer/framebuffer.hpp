@@ -19,6 +19,8 @@ namespace rf
         void clear(color color);
 
         void setPixel(int x, int y, color color);
+        void blendPixel(int x, int y, color s);
+
 
         int width() const {return m_width;}
         int height() const {return m_height;}

@@ -70,9 +70,11 @@ class triangle
                 //if(area == w0 + w1 + w2) inside = true; 
                 //const bool inside = area > 0 ? (w0 >= 0 && w1 >= 0 && w2 >= 0)
                         //                     : (w0 <= 0 && w1 <= 0 && w2 <= 0);
-                if (area == (w0 + w1 + w2))
+
+                if ( (area + 0.5f) >= (std::floor(w0 + w1 + w2)))
+                // 0.5f slack for floating variable
                 {
-                    fb.setPixel(x, y, col);
+                    fb.blendPixel(x, y, col);
                     inside = false;
                 }
 
