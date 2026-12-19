@@ -16,7 +16,7 @@ int main()
         return 1;
     }
 
-    if(!renderer->create(window, nullptr ))
+    if(!renderer->create(window))
     {
         return 2;
     }

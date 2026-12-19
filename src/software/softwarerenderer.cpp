@@ -7,7 +7,7 @@
 
 namespace rf
 {
-    SoftwareRenderer::SoftwareRenderer() : m_framebuffer(800,600) {}
+    SoftwareRenderer::SoftwareRenderer() : m_framebuffer(WIDTH, HEIGHT) {}
 
     SoftwareRenderer::~SoftwareRenderer()
     {
@@ -15,7 +15,7 @@ namespace rf
         if(m_sdlrenderer) SDL_DestroyRenderer(m_sdlrenderer);
     }
 
-    bool SoftwareRenderer::create(std::unique_ptr<Window> &window, const char* name)
+    bool SoftwareRenderer::create(std::unique_ptr<Window> &window)
     {
         SDL_Window* sdlwin = static_cast<SDL_Window*> (window->nativeHandle());
         m_sdlrenderer = SDL_CreateRenderer(sdlwin, nullptr);
@@ -34,9 +34,6 @@ namespace rf
         return m_sdltexture != nullptr;
     }
 
-    bool SoftwareRenderer::shouldClose() const {return m_shouldclose;}
-    void* SoftwareRenderer::nativeHandle() {return m_sdlrenderer;}
-    
     void SoftwareRenderer::clear(uint8_t r, uint8_t g, uint8_t b, uint8_t a)
     {
         m_framebuffer.clear(color{r,g,b,a});
