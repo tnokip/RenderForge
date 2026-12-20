@@ -9,6 +9,7 @@ namespace rf
     {
         uint32_t fill = RGBA(color);
         std::fill(m_pixels.begin(), m_pixels.end(), fill);
+        std::fill(m_depth.begin(), m_depth.end(), 0.0f);
     }
 
     void FrameBuffer::setPixel(int x, int y, color color)
@@ -41,5 +42,14 @@ namespace rf
 
     }
 
+    bool FrameBuffer::depthTest(int x, int y, float invz)
+    {
+        if(x < 0 || x > m_width || y < 0 || y > m_height)return false;
+
+        float &d = m_depth[y*m_width+x];
+        if(invz<d)return false;
+        d = invz;
+        return true;
+    }
 
 }

@@ -62,6 +62,18 @@ inline vec3 crossp(const vec3 &a,const vec3 &b)
     return { x0, -y0, z0};
 }
 
+inline vec3 rotateX(const vec3 &v, float a)
+{
+    const float c = std::cos(a), s = std::sin(a);
+    return {v.x, v.y*c - v.z*s, v.y*s + v.z*c};
+}
+
+inline vec3 rotateY(const vec3 &v, float a)
+{
+    const float c = std::cos(a), s = std::sin(a);
+    return {v.x*c + v.z*s , v.y, -v.x*s + v.z*c};
+}
+
 inline std::ostream& operator<<(std::ostream& os, const vec3 &v)
 {
     return os << '(' << v.x << "," << v.y << "," << v.z << ')';

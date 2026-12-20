@@ -7,6 +7,7 @@ SRC = src/main.cpp	src/platform/factory.cpp	\
 	  src/core/framebuffer.cpp	\
 	  src/core/line.cpp	\
 	  src/core/objloader.cpp	\
+	  src/core/meshrender.cpp	\
 	  src/software/softwarerenderer.cpp
 OBJ = $(SRC:.cpp=.o)
 TARGET = app

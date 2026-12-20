@@ -1,18 +1,17 @@
 #include "../include/platform/window.hpp"
 #include "../include/renderer/renderer.hpp"
-#include "../include/renderer/triangle.hpp"
 #include "../include/renderer/objloader.hpp"
-#include <iostream>
+#include "../include/renderer/meshrender.hpp"
 #include <algorithm>
-#include <chrono>
-#include <cmath>
+#include <iostream>
 #include <memory>
 
-int main()
+int main(int argc, char **argv)
 {
+    const char *path = (argc > 1) ? argv[1] : "assets/cube.obj";
+
     std::unique_ptr<rf::Window> window = rf::createWindow();
     std::unique_ptr<rf::Renderer> renderer = rf::createRenderer();
-
 
     if(!window->create(rf::WIDTH,rf::HEIGHT,"RenderForge"))
     {
@@ -25,64 +24,39 @@ int main()
     }
 
     rf::Mesh mesh;
-    if (!rf::loadOBJ("assets/cube.obj", mesh) || mesh.vertices.empty())
+    if (!rf::loadOBJ(path, mesh) || mesh.vertices.empty())
     {
-        std::cerr << "failed to load assets/cube.obj\n";
+        std::cerr << "failed to load " << path << '\n';
         return 3;
     }
-
-    std::cout << "vertices: " << mesh.vertices.size()
-              << "  faces: " << mesh.faces.size() << '\n';
-
-    rf::vec3 lo = mesh.vertices[0];
-    rf::vec3 hi = mesh.vertices[0];
-    for (const rf::vec3& v : mesh.vertices)
-    {
-        lo.x = std::min(lo.x, v.x);  hi.x = std::max(hi.x, v.x);
-        lo.y = std::min(lo.y, v.y);  hi.y = std::max(hi.y, v.y);
-        lo.z = std::min(lo.z, v.z);  hi.z = std::max(hi.z, v.z);
-    }
-    std::cout << "min " << lo << "  max " << hi << '\n';
-
+    rf::centerAndScale(mesh);
+    std::cout << "loaded " << path << ": " << mesh.vertices.size()
+              << " vertices, " << mesh.faces.size() << " triangles\n";
 
     rf::FrameBuffer* fb = renderer->getframebuffer();
-    using clock = std::chrono::steady_clock;
-    const auto starttime = clock::now();
-    
-    const float cx = 400.0f, cy = 300.0f;
-    const float r = 100.0f;
-    const float angle = 2.0944f;
 
-
-    
+    rf::View view;
+    view.yaw = 0.5f;
+    view.pitch = 0.3f;
+    bool wire = false;
 
     while(!window->shouldClose())
     {
         window->pollEvents();
+        const rf::InputState &in = window->input();
 
-        const float t = std::chrono::duration<float>(clock::now() - starttime).count();
-        
-        renderer->clear(255, 255, 255, 255); 
+        view.yaw   += in.dx * 0.01f;
+        view.pitch += in.dy * 0.01f;
+        view.pitch  = std::clamp(view.pitch, -1.5f, 1.5f);
+        view.dist   = std::clamp(view.dist - in.wheel * 0.3f, 2.0f, 20.0f);
+        if (in.toggleWire) wire = !wire;
 
+        renderer->clear(30, 30, 35, 255);
 
-        rf::triangle moving{ 
-            {cx + r*std::cos(t),            cy + r*std::sin(t + 1)},
-            {cx + r*std::cos(t + angle),    cy + r*std::sin(t + 1 + angle)},
-            {cx + r*std::cos(t + 2*angle),  cy + r*std::sin(t + 1 + 2*angle)}
-        };
-
-        rf::triangle moving2{ 
-            {cx + r*std::cos(-t) - 50,          cy + r*std::sin(-t)-50},
-            {cx + r*std::cos(-t + angle)-50,    cy + r*std::sin(-t + angle)-50},
-            {cx + r*std::cos(-t + 2*angle)-50,  cy + r*std::sin(-t + 2*angle)-50}
-        };
-
-        moving.draw(*fb, {255 ,0 , 0, 255} );
-        moving.fill(*fb,  {0 , 0 , 255 , 255} );
-        moving2.fill(*fb,  {0 , 255 , 0 , 127} );
+        if (wire) rf::drawWireframe(*fb, mesh, view, {230, 230, 230, 255});
+        else      rf::drawSolid(*fb, mesh, view, {200, 200, 215, 255});
 
         renderer->present();
-      
     }
 
     return 0;

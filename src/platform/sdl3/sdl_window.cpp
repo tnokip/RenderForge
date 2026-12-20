@@ -26,12 +26,34 @@ bool SDLWindow::create(int width, int height, const char* title)
 
 void SDLWindow::pollEvents()
 {
+    m_input = InputState{};
+
     SDL_Event event;
     while (SDL_PollEvent(&event))
     {
-        if(event.type == SDL_EVENT_QUIT)
+        switch(event.type)
         {
-            m_shouldClose = true;
+            case SDL_EVENT_QUIT:
+                m_shouldClose = true;
+                break;
+
+            case SDL_EVENT_MOUSE_MOTION:
+                if(event.motion.state & SDL_BUTTON_LMASK)
+                {
+                    m_input.dx += event.motion.xrel;
+                    m_input.dy += event.motion.yrel;
+                }
+                break;
+
+            case SDL_EVENT_MOUSE_WHEEL:
+                m_input.wheel += event.wheel.y;
+                break;
+
+            case SDL_EVENT_KEY_DOWN:
+                if(event.key.repeat) break;
+                if(event.key.key == SDLK_W) m_input.toggleWire = true;
+                if(event.key.key == SDLK_ESCAPE) m_shouldClose = true;
+                break;
         }
     }
 }
@@ -42,6 +64,10 @@ bool SDLWindow::shouldClose() const
 }
 
 
+const InputState & SDLWindow::input() const
+{
+    return m_input;
+}
 
 void* SDLWindow::nativeHandle()
 {

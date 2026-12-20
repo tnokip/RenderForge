@@ -11,6 +11,7 @@ class SDLWindow : public Window
 {
     SDL_Window* m_window = nullptr;
     bool m_shouldClose = false;
+    InputState m_input;
 
     public: 
     SDLWindow();
@@ -20,6 +21,8 @@ class SDLWindow : public Window
     void pollEvents() override;
 
     bool shouldClose() const override;
+
+    const InputState &input() const override;
     
     void* nativeHandle() override;
 
