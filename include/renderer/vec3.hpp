@@ -10,8 +10,6 @@ struct vec3
 {
     float x, y, z;
     
-    vec3(float a, float b , float c) : x{a}, y{b}, z{c} {}
-
     vec3 operator+(const vec3& other) const
     {
         return {x+other.x,  y+other.y, z+other.z};
