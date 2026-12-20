@@ -1,4 +1,5 @@
 **/*.o
 **/*.d
-renderer
 .aider*
+/app
+/renderer

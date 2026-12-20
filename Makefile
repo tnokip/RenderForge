@@ -8,7 +8,7 @@ SRC = src/main.cpp	src/platform/factory.cpp	\
 	  src/core/line.cpp	\
 	  src/software/softwarerenderer.cpp
 OBJ = $(SRC:.cpp=.o)
-TARGET = renderer
+TARGET = app
 
 $(TARGET): $(OBJ)
 	$(CXX) $(OBJ) -o $(TARGET) $(LDFLAGS)
